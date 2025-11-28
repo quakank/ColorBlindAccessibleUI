@@ -2,6 +2,7 @@
 using MCM.Abstractions.Base.Global;
 using Newtonsoft.Json;
 using SandBox.ViewModelCollection.Nameplate;
+using System;
 using System.IO;
 using System.Reflection;
 using TaleWorlds.GauntletUI;

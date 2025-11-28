@@ -1,27 +1,33 @@
 ﻿using HarmonyLib;
 using MCM.Abstractions.Base.Global;
+using System;
+using System.Reflection;
 using TaleWorlds.Library;
+using TaleWorlds.MountAndBlade;
 using TaleWorlds.MountAndBlade.ViewModelCollection.HUD.KillFeed.General;
 
 namespace ColorBlindAccessibleUI
 {
-    [HarmonyPatch(typeof(SPGeneralKillNotificationItemVM), "friendlyColor", MethodType.Getter)]
-    internal class FriendlyCasualtyLogPatch
+    [HarmonyPatch(typeof(SPGeneralKillNotificationItemVM), "InitProperties")]
+    internal class CasualtyLogPatch
     {
-        private static bool Prefix(ref Color __result)
+        [HarmonyPostfix]
+        private static void Postfix(SPGeneralKillNotificationItemVM __instance, Agent affectedAgent)
         {
-            __result = GlobalSettings<MCMSettings>.Instance.CasualtyLogAlly.SelectedValue.Color;
-            return false;
-        }
-    }
-
-    [HarmonyPatch(typeof(SPGeneralKillNotificationItemVM), "enemyColor", MethodType.Getter)]
-    internal class EnemyCasualtyLogPatch
-    {
-        private static bool Prefix(ref Color __result)
-        {
-            __result = GlobalSettings<MCMSettings>.Instance.CasualtyLogEnemy.SelectedValue.Color;
-            return false;
+            Team team = affectedAgent.Team;
+            Color backgroundColor;
+            if (team != null && team.IsValid)
+            {
+                if (affectedAgent.Team.IsPlayerAlly)
+                {
+                    backgroundColor = GlobalSettings<MCMSettings>.Instance.CasualtyLogEnemy.SelectedValue.Color;
+                }
+                else
+                {
+                    backgroundColor = GlobalSettings<MCMSettings>.Instance.CasualtyLogAlly.SelectedValue.Color;
+                }
+                __instance.BackgroundColor = backgroundColor;
+            }
         }
     }
 }

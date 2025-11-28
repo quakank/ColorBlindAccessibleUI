@@ -8,6 +8,7 @@ namespace ColorBlindAccessibleUI
     [HarmonyPatch(typeof(BrushFactory), "GetBrush")]
     internal class BrushFactoryPatch
     {
+        [HarmonyPostfix]
         private static void Postfix(ref Brush __result)
         {
             if (__result != null && __result.Name == "InventoryItemCostFont")

@@ -1,5 +1,5 @@
-﻿COLOR BLIND ACCESSIBLE UI - version 1.3.5
-Built on Bannerlord 1.3.1 BETA
+﻿COLOR BLIND ACCESSIBLE UI - version 1.3.7
+Built on Bannerlord 1.3.7
 
 This mod provides configurable color options for a variety of UI elements.
 Currently configurable UI Elements:

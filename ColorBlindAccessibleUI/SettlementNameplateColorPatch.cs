@@ -8,18 +8,22 @@ namespace ColorBlindAccessibleUI
 	[HarmonyPatch(typeof(SettlementNameplateWidget), "SetNameplateRelationType")]
 	internal class SettlementNameplateColorPatch
 	{
-		private static bool Prefix(SettlementNameplateItemWidget ____currentNameplate, int type)
+		[HarmonyPrefix]
+		private static bool Prefix(SettlementNameplateItemWidget __instance, int type)
 		{
+			var item = (SettlementNameplateItemWidget)
+				AccessTools.Property(typeof(SettlementNameplateWidget), "NameplateItem")
+				?.GetValue(__instance);
 			switch (type)
 			{
 				case 0:
-					____currentNameplate.Color = Color.Black;
+					item.Color = Color.Black;
 					return false;
 				case 1:
-					____currentNameplate.Color = GlobalSettings<MCMSettings>.Instance.FriendlyNameplateColor.SelectedValue.Color;
+					item.Color = GlobalSettings<MCMSettings>.Instance.FriendlyNameplateColor.SelectedValue.Color;
 					return false;
 				case 2:
-					____currentNameplate.Color = GlobalSettings<MCMSettings>.Instance.EnemyNameplateColor.SelectedValue.Color;
+					item.Color = GlobalSettings<MCMSettings>.Instance.EnemyNameplateColor.SelectedValue.Color;
 					return false;
 				default:
 					return false;
